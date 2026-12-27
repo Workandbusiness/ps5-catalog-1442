@@ -66,12 +66,13 @@ Tienes dos formas:
   -Name 'ProsperoStore' -Kind app -Category utilities `
   -Author 'BlackBearReloaded' -SourceRepo 'https://github.com/darkxex/ProsperoStore' `
   -Description 'Tienda nativa de homebrew para PS5' `
-  -IconUrl 'https://raw.githubusercontent.com/darkxex/ProsperoStore/main/sce_sys/icon0.png'
+  -ArtifactUrl 'https://github.com/TU-USUARIO/mi-app/releases/download/v1.0/mi-app.zip' `
+  -IconUrl 'https://raw.githubusercontent.com/TU-USUARIO/mi-app/main/icon0.png'
 ```
 
 El script calcula el SHA-256 del ZIP, lee `contentVersion` de `sce_sys/param.json`,
 escribe `api/v1/apps/<ID>.json` y regenera `index.json`, `versions.json` y `manifest.json`.
-Después sube los archivos cambiados a GitHub.
+Antes crea/sube el ZIP a una GitHub Release y usa su URL HTTPS real en `-ArtifactUrl`; el script no publica el binario. Después sube los archivos JSON/iconos cambiados a GitHub.
 
 **B) Editar a mano**
 

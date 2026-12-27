@@ -40,9 +40,9 @@ try {
 } finally { $archive.Dispose() }
 if (-not $contentVersion) { $contentVersion = '01.000.000' }
 if (-not $ArtifactUrl) {
-    if (-not $SourceRepo) { throw 'Indica -ArtifactUrl (HTTPS) o -SourceRepo para publicar el ZIP' }
-    $ArtifactUrl = "$SourceRepo/releases/download/local/$artifactName"
+    throw 'Indica -ArtifactUrl HTTPS de una GitHub Release o del mismo host que publica la API'
 }
+if ($ArtifactUrl -notmatch '^https://') { throw 'ArtifactUrl debe usar HTTPS' }
 
 $now = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
 $record = [ordered]@{
